@@ -23,4 +23,21 @@ ln -sf "$dotfiles/p10k.zsh" "$HOME/.p10k.zsh"
 ln -sf "$dotfiles/gitconfig" "$HOME/.gitconfig"
 ln -sf "$dotfiles/gitignore" "$HOME/.config/git/ignore"
 
+mkdir -p "$HOME/.claude/skills" "$HOME/.claude/themes"
+ln -sf "$dotfiles/claude/keybindings.json" "$HOME/.claude/keybindings.json"
+ln -sf "$dotfiles/claude/statusline.sh" "$HOME/.claude/statusline.sh"
+ln -sf "$dotfiles/claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
+ln -sf "$dotfiles/claude/themes/orca.json" "$HOME/.claude/themes/orca.json"
+for skill in "$dotfiles"/claude/skills/*/; do
+	ln -sfn "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
+done
+# Claude Code writes to settings.json itself, so merge into it instead of linking it.
+settings="$HOME/.claude/settings.json"
+if test -f "$settings"; then
+	jq --slurp '.[0] * .[1]' "$settings" "$dotfiles/claude/settings.json" > "$settings.new"
+	mv "$settings.new" "$settings"
+else
+	cp "$dotfiles/claude/settings.json" "$settings"
+fi
+
 sudo chsh --shell /bin/zsh "$USER"
