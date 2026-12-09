@@ -11,7 +11,7 @@ clone() {
 
 sudo apt-get install --yes fzf zsh
 
-mkdir -p "$plugins" "$HOME/.config/git"
+mkdir -p "$plugins" "$HOME/.config/git" "$HOME/.config/rex"
 clone powerlevel10k romkatv/powerlevel10k
 clone zsh-autosuggestions zsh-users/zsh-autosuggestions
 clone zsh-completions zsh-users/zsh-completions
@@ -22,6 +22,7 @@ ln -sf "$dotfiles/zshrc" "$HOME/.zshrc"
 ln -sf "$dotfiles/p10k.zsh" "$HOME/.p10k.zsh"
 ln -sf "$dotfiles/gitconfig" "$HOME/.gitconfig"
 ln -sf "$dotfiles/gitignore" "$HOME/.config/git/ignore"
+ln -sf "$dotfiles/rex/init.lua" "$HOME/.config/rex/init.lua"
 
 mkdir -p "$HOME/.claude/skills" "$HOME/.claude/themes"
 ln -sf "$dotfiles/claude/keybindings.json" "$HOME/.claude/keybindings.json"
